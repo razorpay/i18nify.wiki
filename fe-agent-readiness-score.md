@@ -6,28 +6,24 @@ _Last scored: 2026-05-05_
 
 ## Score Summary
 
-| Pillar           | Score | /Max     | %      | Band          |
-| ---------------- | ----- | -------- | ------ | ------------- |
-| Context          | 4     | /40      | 10.0%  | Needs Work    |
-| Codebase Quality | 5     | /40      | 12.5%  | Needs Work    |
-| Testing          | 10    | /40      | 25.0%  | Needs Work    |
-| **Aggregate**    | **19**| **/120** | **15.8%** | **Needs Work** |
-
----
+| Pillar           | Score | /Max     | %      | Band         |
+| ---------------- | ----- | -------- | ------ | ------------ |
+| Context          | 4     | /40      | 10.0%  | Needs Work   |
+| Codebase Quality | 5     | /40      | 12.5%  | Needs Work   |
+| Testing          | 25    | /40      | 62.5%  | Needs Work   |
+| **Aggregate**    | **34**| **/120** | **28.3%** | **Needs Work** |
 
 ## Sub-criterion Breakdown
 
 | #   | Sub-criterion         | Score | Max  | Key Evidence |
 | --- | --------------------- | ----- | ---- | ------------ |
-| C1  | AGENTS.md & CLAUDE.md | 4     | /20  | Both files exist. CLAUDE.md references AGENTS.md via markdown link (not a filesystem symlink). AGENTS.md has runnable commands. To improve: run `/fe-agent-ready:init` to generate properly symlinked AGENTS.md and CLAUDE.md. |
-| C2  | Skills                | 0     | /20  | No `.agents/skills/` or `.claude/skills/` directories found. Missing devstack, ui-review, code-security skills. To improve: run `/fe-agent-ready:init` to scaffold skills. |
-| Q1  | Agentic Reviews       | 0     | /20  | No `rcore-integration.yml`, no devstack PR deploy workflow, no `ai_pr_reviewer_config.toml`. To improve: onboard this repo to Slash PR Reviewer. |
-| Q2  | Navigation Guidelines | 5     | /5   | AGENTS.md has detailed repo structure table, architecture diagram (ASCII), and `agent_docs/` pointers for each sub-area. |
-| Q3  | Blade Coverage        | 0     | /15  | `i18nify` is a utility library — not present in the consumer projects PostHog map. N/A for coverage scoring. |
-| T1  | UT Coverage           | 5     | /20  | Jest config + 100+ test files found. Coverage % could not be determined (threshold set to 0 in jest.config). |
-| T2  | E2E Coverage          | 5     | /20  | Playwright config found with 15 spec files. 42.9% flow coverage (15/35 public API flows covered). |
-
----
+| C1  | AGENTS.md & CLAUDE.md | 4     | /20  | `CLAUDE.md` exists and references `AGENTS.md`, and `AGENTS.md` has runnable commands (`yarn workspace ... run test`, `validate`, `build`). However, they are *not symlinked* to each other (different inodes). Run `/fe-agent-ready:init` to generate a proper symlinked setup and unlock the full +10/+5 bonus. |
+| C2  | Skills                | 0     | /20  | No `.claude/skills/` or `.agents/skills/` directories exist. Missing: `devstack`, `ui-review`, `code-security`. Run `/fe-agent-ready:init` to scaffold skill directories and SKILL.md files. |
+| Q1  | Agentic Reviews       | 0     | /20  | `rcore-integration.yml` is absent, no devstack auto-deploy workflow found, and `ai_pr_reviewer_config.toml` is missing. Onboard the repo to Slash PR Reviewer to get the rCore integration workflow and enable AI review. |
+| Q2  | Navigation Guidelines | 5     | /5   | `AGENTS.md` contains a clear repo structure table (paths, packages, purposes) and an architecture diagram showing how `i18nify-data` flows to JS/Go packages. Concrete and repo-specific. ✅ |
+| Q3  | Blade Coverage        | 0     | /15  | PostHog MCP is not installed. Also `razorpay/i18nify` is not in the consumer projects map (it's an i18n utility library). Install PostHog MCP with `npx @posthog/wizard mcp add` if you wish to measure coverage for the playground. |
+| T1  | UT Coverage           | 20    | /20  | Jest config + 61 files in Codecov report. **99.78% coverage** from Codecov. Excellent. ✅ |
+| T2  | E2E Coverage          | 5     | /20  | Playwright config exists (`packages/i18nify-js/playwright.config.ts`) with 15 browser spec files. Coverage: **50.0%** (4/8 modules covered: `currency`, `dateTime`, `geo`, `phoneNumber`; uncovered: `banking`, `core`, `shared`, `types`). Add Playwright specs for `banking` and other modules to push above 50%. |
 
 ## Recommendations
 
